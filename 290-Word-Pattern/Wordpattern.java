@@ -1,3 +1,4 @@
+
 import java.util.*;
 
 class Solution {
@@ -9,26 +10,28 @@ class Solution {
             return false;
         }
 
-        HashMap<Character, String> map = new HashMap<>();
-        HashSet<String> set = new HashSet<>();
+        HashMap<Character, String> map1 = new HashMap<>();
+        HashMap<String, Character> map2 = new HashMap<>();
 
         for (int i = 0; i < pattern.length(); i++) {
 
             char ch = pattern.charAt(i);
             String word = words[i];
 
-            if (map.containsKey(ch)) {
-                if (!map.get(ch).equals(word)) {
+            if (map1.containsKey(ch)) {
+                if (!map1.get(ch).equals(word)) {
                     return false;
                 }
+            } else {
+                map1.put(ch, word);
             }
-            else {
-                if (set.contains(word)) {
+
+            if (map2.containsKey(word)) {
+                if (map2.get(word) != ch) {
                     return false;
                 }
-
-                map.put(ch, word);
-                set.add(word);
+            } else {
+                map2.put(word, ch);
             }
         }
 
