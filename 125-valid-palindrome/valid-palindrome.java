@@ -9,8 +9,6 @@ class Solution {
             if(!(s.charAt(i)==s.charAt(s.length()-1-i))){
                 palin = false;
             }
-            
-            
         }
         return palin;
     }
